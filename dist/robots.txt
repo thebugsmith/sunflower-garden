@@ -1,0 +1,3 @@
+# Keep the garden out of search results and out of crawlers.
+User-agent: *
+Disallow: /

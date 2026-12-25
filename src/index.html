@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="An interactive 3D sunflower garden drawn in illuminated characters.">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#000000">
+<title>Sunflower Garden</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1v14M1 8h14M3 3l10 10M13 3L3 13' stroke='%23f5a81c' stroke-width='1.6'/%3E%3Ccircle cx='8' cy='8' r='3' fill='%23512508'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#f0b34a;--dim:#b98d48;--leaf:#46d98b}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
+body{font:13px/1.4 ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;color:var(--dim)}
+#garden{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#garden:active{cursor:grabbing}
+#garden:focus-visible{box-shadow:inset 0 0 0 1px var(--leaf)}
+nav{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));left:auto;bottom:auto;display:flex;gap:4px}
+button{min-height:30px;padding:0 9px;border:0;background:rgba(0,0,0,.78);color:var(--dim);font:inherit;font-size:11px;line-height:1.2;cursor:pointer;text-shadow:0 0 6px #000,0 0 2px #000;-webkit-tap-highlight-color:transparent;transition:color .2s}
+button::before{content:"[ "}button::after{content:" ]"}
+button:hover,button[aria-pressed=true]{color:var(--ink)}
+button:focus-visible{outline:1px solid var(--leaf);outline-offset:-6px;color:var(--ink)}
+#hint{position:fixed;right:max(22px,env(safe-area-inset-right));bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px));margin:0;opacity:0;transition:opacity 1.2s;pointer-events:none;padding:4px 10px;background:rgba(0,0,0,.78);font-size:11px;line-height:1.35}
+#hint.show{opacity:1}
+#soundHint{position:fixed;left:50%;bottom:max(22px,calc(env(safe-area-inset-bottom) + 16px));transform:translateX(-50%);margin:0;font-size:11px;line-height:1.3;color:var(--ink);background:rgba(0,0,0,.82);padding:6px 10px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+#soundHint.show{opacity:1}
+.bare nav,.bare #hint{display:none}
+#no{display:none;position:fixed;inset:0;place-content:center;padding:24px;max-width:46ch;margin:auto;color:var(--ink)}
+.unsupported #no{display:grid}.unsupported nav,.unsupported #hint{display:none}
+@media (max-width:760px){#hint{left:24px;right:24px;bottom:calc(max(8px,env(safe-area-inset-bottom)) + 52px)}}
+@media (max-width:420px){button{padding:0 6px;font-size:10px}#hint{font-size:10px}#soundHint{font-size:10px;white-space:normal;text-align:center;max-width:80vw}nav{gap:0}}
+</style>
+</head>
+<body>
+<canvas id="garden" tabindex="0" role="img" aria-label="A garden of golden sunflowers made of glowing characters. An emerald butterfly circles them. Arrow keys turn the view."></canvas>
+<nav aria-label="Garden controls">
+<button id="sound" type="button" aria-pressed="true">sound on</button>
+<button id="replay" type="button">skip intro</button>
+</nav>
+<p id="hint">drag to turn, tap the grass to plant, tap a flower for pollen</p>
+<p id="soundHint">tap anywhere on screen to start sound</p>
+<div id="no" role="alert">This garden is drawn with WebGL2, which this browser or device does not offer. Any recent Chrome, Edge, Firefox or Safari will show it.</div>
+<noscript><p style="color:#f0b34a;padding:24px">The garden needs JavaScript to grow.</p></noscript>
+<script type="module">/*BUNDLE*/</script>
+</body>
+</html>
